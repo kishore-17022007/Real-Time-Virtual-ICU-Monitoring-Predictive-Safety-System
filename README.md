@@ -1,65 +1,47 @@
+
 # Real-Time Virtual ICU Monitoring & Predictive Safety System
 
-This project simulates a real-time ICU environment with:
-- C++ multi-threaded backend for patient vitals simulation
-- Live web dashboard (HTML/CSS/JS) for ICU visualization and alerts
+A lightweight simulation of a real-time Intensive Care Unit (ICU) that demonstrates multi-threaded patient simulation, alert escalation, and a live web dashboard for visualization and testing predictive safety ideas.
 
-## Folder Structure
+This repository includes a C++ backend that simulates patient vitals and a small frontend that visualizes patients, vitals, and alerts in real time.
 
-```text
-icu/
-  backend/
-    include/
-      Alert.h
-      DataStore.h
-      Device.h
-      Exceptions.h
-      ICUManager.h
-      Logger.h
-      Patient.h
-      PredictionEngine.h
-    src/
-      Device.cpp
-      ICUManager.cpp
-      Logger.cpp
-      Patient.cpp
-      PredictionEngine.cpp
-      main.cpp
-    logs/
-      icu.log
-      patient_*.csv
-    CMakeLists.txt
-  frontend/
-    index.html
-    styles.css
-    app.js
-  README.md
+Core goals
+- Demonstrate safe concurrent simulation of patient devices and alert aggregation.
+- Provide a simple predictive engine for early-warning trends.
+- Offer an interactive frontend that visualizes patient state and alert escalation.
+
+Quick repo layout
+
+```
+backend/        # C++ backend simulator (sources, headers, CMakeLists)
+frontend/       # Static web dashboard (HTML, CSS, JS)
+bridge_server.py # (optional) Python bridge for future integration
+README.md
 ```
 
-## Backend Features (C++)
+Highlights
+- Multi-threaded C++ backend: one thread per patient, synchronized alert queue.
+- Prediction engine: lightweight trend detection and auto-escalation.
+- Continuous logging: CSV per-patient history + runtime log stream.
+- Frontend: real-time vitals cards, ICU bed grid, alert stream, and small line charts.
 
-- Multi-threading: one thread per patient
-- Synchronization with mutex and shared alert queue
-- Continuous monitoring loop with 1-2 second updates
-- OOP design with abstract `Device` and derived monitor classes
-- Dynamic memory with device pointers and ICU 2D bed pointer grid
-- Template `DataStore<T>` for patient storage
-- STL usage: vector, map, set, priority_queue
-- Exception handling for invalid data, full ICU, device failure
-- Continuous file logging: ICU event logs + patient history CSV
-- Prediction engine for simple trend warnings
-- Auto-escalation when instability persists
+Prerequisites
+- Linux / macOS with a C++17 toolchain (g++ or clang)
+- CMake (optional, for out-of-source builds)
+- Python 3 (for serving the frontend during development)
 
-## Run Backend
+Build & run (backend)
 
-### Option 1: g++ (available on most systems)
+Option A — quick single-command build with g++ (good for demo):
+
 ```bash
 cd backend
 g++ -std=c++17 -pthread -Iinclude src/*.cpp -o virtual_icu
 ./virtual_icu
 ```
 
-### Option 2: CMake
+Option B — out-of-source CMake build (recommended for development):
+
 ```bash
 cd backend
 cmake -S . -B build
@@ -67,34 +49,41 @@ cmake --build build -j
 ./build/virtual_icu
 ```
 
-## Frontend Features
+Run the frontend (development)
 
-- Real-time vital cards (HR, O2, BP)
-- ICU bed grid with color-coded patient severity
-- Alert stream with escalating priority
-- Toast pop-up critical notifications
-- Smooth transitions, blinking critical states, progress bars
-- Line chart (last 10 readings, focused patient)
-- Real-time log stream
-- Start/Stop simulation controls
-- Live triage strip with auto-focus rotation to the highest-risk patient
-- Simulated API-style JSON update flow via JavaScript state
+Open `frontend/index.html` directly in a browser, or serve it locally:
 
-## Run Frontend
-
-Open `frontend/index.html` in a browser.
-
-For a local static server:
 ```bash
 cd frontend
 python3 -m http.server 8080
+# then open http://localhost:8080
 ```
-Then open `http://localhost:8080`.
 
-## Viva Notes
+Project notes
+- Logs and per-patient CSVs are written to `backend/logs/` during simulation.
+- Configuration values (update interval, thresholds) are defined in the backend sources.
+- The frontend currently consumes simulated state produced inside the JS; it can be wired to a real backend endpoint or WebSocket bridge.
 
-- The backend models realistic ICU behavior using concurrency and threshold checks.
-- The frontend simulates streaming updates with `setInterval` every second.
-- Alert escalation is based on persistent critical streaks (delay-based severity rise).
-- The architecture can be extended to real socket/REST integration by replacing JS simulation data with backend endpoints.
-# Real-Time-Virtual-ICU-Monitoring-Predictive-Safety-System
+Contributing
+- Bug reports and PRs are welcome. For small local changes, follow these steps:
+
+```bash
+git fork <repo>
+git clone <your-fork>
+create a feature branch
+make changes
+git commit -m "feat: short description"
+git push
+open a PR
+```
+
+License
+- This repository does not include a license file. Add one (e.g., MIT) if you plan to open-source it.
+
+Contact / Next steps
+- If you'd like, I can:
+  - add a `CMake` target for tests,
+  - create a `.gitignore` and recommended `clang-format` config,
+  - wire the frontend to a simple Flask or lightweight HTTP JSON endpoint for live updates.
+
+Enjoy exploring the virtual ICU simulator!
