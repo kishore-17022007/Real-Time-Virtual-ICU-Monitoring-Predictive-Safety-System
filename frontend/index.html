@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual ICU Live Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <div>
+      <p class="kicker">Real-Time Virtual ICU</p>
+      <h1>Predictive Safety Dashboard</h1>
+      <p class="kicker" id="syncStatus">Backend Sync: Waiting</p>
+    </div>
+    <div class="controls">
+      <button id="testSoundBtn" class="btn btn-start" type="button">Test Alarm</button>
+      <button id="startBtn" class="btn btn-start">Start Live Sync</button>
+      <button id="stopBtn" class="btn btn-stop" disabled>Pause Sync</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel vitals-panel">
+      <h2>Current Bed Focus: <span id="focusPatient">P1</span></h2>
+      <div class="vitals-grid">
+        <article class="vital-card" id="cardHeartRate">
+          <h3>Heart Rate</h3>
+          <p><span id="heartRateValue">--</span> bpm</p>
+          <div class="meter"><span id="heartRateBar"></span></div>
+        </article>
+        <article class="vital-card" id="cardOxygen">
+          <h3>Oxygen</h3>
+          <p><span id="oxygenValue">--</span>%</p>
+          <div class="meter"><span id="oxygenBar"></span></div>
+        </article>
+        <article class="vital-card" id="cardBP">
+          <h3>Blood Pressure</h3>
+          <p><span id="bpValue">--</span> mmHg</p>
+          <div class="meter"><span id="bpBar"></span></div>
+        </article>
+        <article class="vital-card" id="cardRR">
+          <h3>Respiratory Rate</h3>
+          <p><span id="rrValue">--</span> bpm</p>
+          <div class="meter"><span id="rrBar"></span></div>
+        </article>
+        <article class="vital-card" id="cardTemp">
+          <h3>Temperature</h3>
+          <p><span id="tempValue">--</span> C</p>
+          <div class="meter"><span id="tempBar"></span></div>
+        </article>
+      </div>
+
+      <div class="chart-wrap">
+        <h3>Last 10 Readings (Focused Patient)</h3>
+        <canvas id="trendChart" width="760" height="260"></canvas>
+      </div>
+    </section>
+
+    <section class="panel grid-panel">
+      <h2>ICU Bed Grid</h2>
+      <div id="bedGrid" class="bed-grid"></div>
+      <p class="legend">Green: Stable | Amber: Watch | Red: Critical</p>
+    </section>
+
+    <section class="panel alerts-panel">
+      <h2>Live Alerts</h2>
+      <div class="doctor-alert-box">
+        <select id="doctorName" aria-label="Doctor">
+          <option value="Dr. Rao">Dr. Rao</option>
+          <option value="Dr. Mehta">Dr. Mehta</option>
+          <option value="Dr. Iyer">Dr. Iyer</option>
+          <option value="Dr. Khan">Dr. Khan</option>
+          <option value="Dr. Singh">Dr. Singh</option>
+        </select>
+        <input id="doctorNote" type="text" placeholder="Attend immediately" />
+        <button id="doctorAlertBtn" class="btn btn-start">Alert Doctor For Focused Patient</button>
+      </div>
+      <ul id="alertList" class="alert-list"></ul>
+    </section>
+
+    <section class="panel validation-panel">
+      <h2>Critical State Validation</h2>
+      <div class="score-wrap">
+        <p>Risk Score: <strong id="riskScoreValue">0</strong>/100</p>
+        <div class="meter"><span id="riskScoreBar"></span></div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span>MAP (est.)</span>
+          <strong id="mapValue">--</strong>
+        </div>
+        <div class="metric-box">
+          <span>Shock Index</span>
+          <strong id="shockIndexValue">--</strong>
+        </div>
+        <div class="metric-box">
+          <span>Status</span>
+          <strong id="statusValue">Stable</strong>
+        </div>
+      </div>
+      <ul id="validationChecks" class="checks-list"></ul>
+    </section>
+
+    <section class="panel logs-panel">
+      <h2>Real-Time Logs</h2>
+      <div id="logStream" class="log-stream"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Build artifacts
+/build/
+/bin/
+/out/
+
+# Backend binary
+backend/virtual_icu
+
+# C/C++ object files
+*.o
+*.obj
+*.so
+*.dylib
+*.exe
+*.out
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+backend/logs/
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Temporary
+*~
+*.swp
